@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #fbf5ea;          /* CSS custom properties: palette + spacing */
+  --ink: #2b1810;
+  --accent: #e3a02c;
+  --radius: 1.25rem;
+}
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--ink); line-height: 1.65; overflow-x: hidden; }
+h1, h2, h3 { font-family: var(--font-display), Georgia, serif; line-height: 1.1; }
+/* selector demo: descendant, child, attribute, pseudo-classes, cascade */
+main > section { padding-block: 4rem; }
+a:not([class]) { text-decoration: underline; text-underline-offset: 3px; }
+input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visible {
+  outline: 3px solid var(--accent); outline-offset: 2px;
+}
+input:invalid:not(:placeholder-shown) { border-color: #b3261e; }
+ul.menu-grid > li:nth-child(odd) .card-art { filter: saturate(1.1); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+@layer components {
+  .btn-primary { @apply inline-flex items-center justify-center rounded-full bg-saffron px-6 py-3 font-semibold text-espresso transition hover:bg-oat focus-visible:ring-4 focus-visible:ring-oat disabled:opacity-50; }
+  .btn-ghost { @apply inline-flex items-center justify-center rounded-full border-2 border-oat px-6 py-3 font-semibold text-oat transition hover:bg-oat hover:text-espresso focus-visible:ring-4 focus-visible:ring-saffron; }
+  .btn-dark { @apply inline-flex items-center justify-center rounded-full bg-espresso px-5 py-2 text-sm font-semibold text-oat transition hover:bg-fig focus-visible:ring-4 focus-visible:ring-saffron disabled:opacity-50; }
+}
